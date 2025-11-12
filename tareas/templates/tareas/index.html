@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="stylesheet" href="{% static 'tareas/styles.css' %}">
+    <meta charset="UTF-8" />
+    <title>Tareas</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <h1>Agenda de Tareas</h1>
+    <section>
+        <div class="contador">Tareas Pendientes: 0</div>
+        <div class="mensaje-vacio">No hay tareas pendientes</div>
+    </section>
+    <section>
+        <div class="contador">Tareas Completadas: 0</div>
+        <div class="mensaje-vacio">No has completado ninguna tarea</div>
+    </section>
+</body>
+</html>

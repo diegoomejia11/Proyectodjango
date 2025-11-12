@@ -16,8 +16,10 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from tareas.views import tareas_view as tareas
+from tareas.views import tareas_view
+
+
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('tareas/', tareas),
+    path('', tareas_view, name='tareas_index')
 ]

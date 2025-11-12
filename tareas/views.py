@@ -1,6 +1,10 @@
 from django.shortcuts import render
-from django.http import HttpResponse
+from .models import Tarea
+
+
 
 def tareas_view(request):
-    return HttpResponse( 'hola mundo')
-# Create your views here.
+    tareas = Tarea.objects.all()
+    return render(request, 'tareas/index.html', {'tareas': tareas})
+    
+
