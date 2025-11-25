@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Borrar tarea</title>
+  </head>
+  <body>
+    <h1>Borrar tarea</h1>
+    <p>¿Seguro que quieres borrar: <strong>{{ tarea.titulo }}</strong>?</p>
+    <form method="post">
+      {%csrf_token%}
+      <button type="submit">Sí, borrar</button>
+      <a href="{ % url 'lista' %}">No, regresar</a>
+    </form>
+  </body>
+</html>

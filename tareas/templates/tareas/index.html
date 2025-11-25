@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Agenda de Tareas</title>
+    <link rel="stylesheet" href="{% static 'tareas/styles.css' %}?v=2">
+</head>
+
+<body>
+
+    <h1>Agenda de Tareas</h1>
+
+    <!-- Formulario para crear tarea -->
+
+    <section class="contenedor-formulario">
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <div class="grupo-formulario">
+                {{ form.titulo }}
+                {{ form.titulo.errors }}
+            </div>
+
+            <div class="grupo-formulario">
+                {{ form.descripcion }}
+                {{ form.descripcion.errors }}
+            </div>
+
+            <div class="fila-formulario">
+                <div class="grupo-formulario">
+                    <label for="{{ form.prioridad.id_for_label }}">Prioridad</label>
+                    {{ form.prioridad }}
+                    {{ form.prioridad.errors }}
+                </div>
+                <div class="grupo-formulario">
+                    <label for="{{ form.fecha_vencimiento.id_for_label }}">Vencimiento</label>
+                    {{ form.fecha_vencimiento }}
+                    {{ form.fecha_vencimiento.errors }}
+                </div>
+                <div class="grupo-formulario">
+                    <label for="{{ form.etiquetas.id_for_label }}">Etiquetas</label>
+                    {{ form.etiquetas }}
+                    {{ form.etiquetas.errors }}
+                </div>
+            </div>
+
+            <div class="grupo-formulario">
+                {{ form.completada }}
+                <label for="{{ form.completada.id_for_label }}">Marcar como completada</label>
+            </div>
+
+            <div class="grupo-formulario">
+                <button type="submit" class="boton-principal">Agregar tarea</button>
+            </div>
+        </form>
+    </section>
+
+    <hr>
+
+    <!-- Pendientes -->
+    <section>
+        <h2>Tareas Pendientes ({{ pendientes|length }})</h2>
+
+        {% if pendientes %}
+        <ul>
+            {% for t in pendientes %}
+            <li class="pendiente">
+                <div class="titulo">{{ t.titulo }}</div>
+
+                {% if t.prioridad %}
+                <div class="prioridad-fecha">Prioridad: {{ t.prioridad }}</div>
+                {% endif %}
+
+                {% if t.fecha_vencimiento %}
+                <div class="prioridad-fecha">Vence: {{ t.fecha_vencimiento }}</div>
+                {% endif %}
+
+                <div class="descripcion">{{ t.descripcion }}</div>
+
+                <div class="acciones">
+                    <form method="post" action="{% url 'completar' t.pk %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit">Marcar como completada</button>
+                    </form>
+
+                    <a href="{% url 'editar' t.pk %}" class="boton-accion">Editar</a>
+
+                    <form method="post" action="{% url 'borrar' t.pk %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit">Eliminar</button>
+                    </form>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="mensaje-vacio">No hay tareas pendientes</p>
+        {% endif %}
+    </section>
+
+    <hr>
+
+    <!-- Completadas -->
+    <section>
+        <h2>Tareas Completadas ({{ completadas|length }})</h2>
+
+        {% if completadas %}
+        <ul>
+            {% for t in completadas %}
+            <li class="completada">
+                <div class="titulo">{{ t.titulo }}</div>
+                <div class="prioridad-fecha">Prioridad: {{ t.prioridad }}</div>
+                <div class="descripcion">{{ t.descripcion }}</div>
+
+                <div class="acciones">
+                    <form method="post" action="{% url 'pendiente' t.pk %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit">Marcar como pendiente</button>
+                    </form>
+
+                    <form method="post" action="{% url 'borrar' t.pk %}" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit">Eliminar</button>
+                    </form>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <p class="mensaje-vacio">Aún no has completado tareas</p>
+        {% endif %}
+    </section>
+
+</body>
+
+</html>

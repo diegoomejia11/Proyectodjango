@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Agenda de Tareas</title>
+    <link rel="stylesheet" href="{% static 'tareas/styles.css' %}?v=2">
+</head>
+
+<body>
+
+    <h1>Editar Tarea</h1>
+
+    <!-- Formulario para crear tarea -->
+
+    <section class="contenedor-formulario">
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <div class="grupo-formulario">
+                {{ form.titulo }}
+                {{ form.titulo.errors }}
+            </div>
+
+            <div class="grupo-formulario">
+                {{ form.descripcion }}
+                {{ form.descripcion.errors }}
+            </div>
+
+            <div class="fila-formulario">
+                <div class="grupo-formulario">
+                    <label for="{{ form.prioridad.id_for_label }}">Prioridad</label>
+                    {{ form.prioridad }}
+                    {{ form.prioridad.errors }}
+                </div>
+                <div class="grupo-formulario">
+                    <label for="{{ form.fecha_vencimiento.id_for_label }}">Vencimiento</label>
+                    {{ form.fecha_vencimiento }}
+                    {{ form.fecha_vencimiento.errors }}
+                </div>
+                <div class="grupo-formulario">
+                    <label for="{{ form.etiquetas.id_for_label }}">Etiquetas</label>
+                    {{ form.etiquetas }}
+                    {{ form.etiquetas.errors }}
+                </div>
+            </div>
+
+            <div class="grupo-formulario">
+                {{ form.completada }}
+                <label for="{{ form.completada.id_for_label }}">Marcar como completada</label>
+            </div>
+
+            <div class="grupo-formulario">
+                <button type="submit" class="boton-principal">Editar tarea</button>
+            </div>
+        </form>
+    </section>
+
+</body>
+
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Mis tareas</title>
+  </head>
+  <body>
+    <h1>Mis tareas</h1>
+    <!-- Campo de texto + botón Agregar -->
+    <form method="post">
+      {% csrf_token %}
+      {{ form.titulo }}
+      <button type="submit">Agregar</button>
+    </form>
+    <ul>
+      {% for t in tareas %}
+      <li>
+        {{ t.titulo }}
+        <a href="{% url 'editar' t.pk %}">Editar</a>
+        <form action="{% url 'borrar' t.pk %}" method="post" style="display:inline">
+          {% csrf_token %}
+          <button type="submit">Borrar</button>
+        </form>
+      </li>
+      {% empty %}
+      <li>No hay tareas aún.</li>
+      {% endfor %}
+    </ul>
+  </body>
+</html>

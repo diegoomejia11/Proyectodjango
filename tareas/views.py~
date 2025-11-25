@@ -1,0 +1,43 @@
+from django.shortcuts import render, get_object_or_404, redirect
+from .models import Tarea
+from .forms import TareaForm
+
+def lista_y_crea(request):
+    # GET: muestra lista + formulario vacío
+    # POST: valida y crea la tarea, luego redirige a la lista
+    if request.method == 'POST':
+        form = TareaForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('lista')
+    else:
+        form = TareaForm()
+    tareas = Tarea.objects.order_by('-creado')
+    return render(request, 'tareas/lista.html', {
+        'form': form,
+        'tareas': tareas,
+    })
+
+def editar_tarea(request, pk):
+    tarea = get_object_or_404(Tarea, pk=pk)
+    if request.method == 'POST':
+        form = TareaForm(request.POST, instance=tarea)
+        if form.is_valid():
+            form.save()
+            return redirect('lista')
+    else:
+        form = TareaForm(instance=tarea)
+    return render(request, 'tareas/editar.html', {'form': form, 'tarea': tarea})
+
+def borrar_tarea(request, pk):
+    tarea = get_object_or_404(Tarea, pk=pk)
+    if request.method == 'POST':
+        tarea.delete()
+        return redirect('lista')
+    return render(request, 'tareas/confirmar_borrado.html', {'tarea': tarea})
+
+def tareas_view(request):
+    tareas = Tarea.objects.all()
+    return render(request, 'tareas/index.html', {'tareas': tareas})
+    
+
